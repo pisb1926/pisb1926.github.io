@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priorado Iniciático de São Bartolo</title>
+<meta name="description" content="Ordem voltada à lógica no estudo do oculto, unindo misticismo e autonomia: o iniciado estuda e pratica seus rituais sozinho.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%2307090f'/%3E%3Cpath d='M100 15L152.9 177.8 14.4 77.2H185.6L47.1 177.8Z' fill='none' stroke='%23d9dde6' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07090f;
+    --bg2:#0d1220;
+    --panel:rgba(18,24,40,.72);
+    --silver:#d9dde6;
+    --silver-dim:#9aa3b5;
+    --silver-hi:#ffffff;
+    --accent:#8fa8d8;
+    --line:rgba(217,221,230,.18);
+    --fire:#d8794f; --water:#5d9bd6; --earth:#7fa36b; --air:#e3d9a8; --ether:#c9b8ff;
+    --serif:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --text:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(ellipse at 50% -10%,#16203a 0%,var(--bg) 60%) fixed;
+    color:var(--silver);
+    font-family:var(--text);
+    font-size:18px;line-height:1.75;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.7rem 1.4rem;
+    background:linear-gradient(180deg,rgba(7,9,15,.92),rgba(7,9,15,.55));
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);letter-spacing:.14em;font-size:.82rem;color:var(--silver);text-decoration:none}
+  .brand svg{width:28px;height:28px}
+  nav ul{display:flex;gap:1.4rem;list-style:none}
+  nav a{color:var(--silver-dim);text-decoration:none;font-family:var(--serif);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+  nav a:hover{color:var(--silver-hi)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--silver);width:42px;height:38px;border-radius:6px;font-size:1.2rem;cursor:pointer}
+  main{position:relative;z-index:1}
+  section{padding:6rem 1.4rem;max-width:1050px;margin:0 auto}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:7rem}
+  .emblem{width:min(300px,68vw);height:auto;filter:drop-shadow(0 0 22px rgba(190,205,235,.35));animation:float 7s ease-in-out infinite}
+  .emblem .ring{transform-origin:100px 105px;animation:spin 90s linear infinite}
+  .emblem .star{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s ease forwards .3s, glow 5s ease-in-out infinite 3.5s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  @keyframes glow{50%{filter:drop-shadow(0 0 6px #fff)}}
+  .hero .eyebrow{font-family:var(--serif);letter-spacing:.5em;font-size:.72rem;color:var(--accent);margin-top:2rem;text-transform:uppercase}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.9rem,5.6vw,3.7rem);line-height:1.15;letter-spacing:.07em;
+    margin:.8rem 0 1.2rem;
+    background:linear-gradient(180deg,#fff 10%,#aab3c8 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{max-width:640px;color:var(--silver-dim);font-style:italic;font-size:1.12rem}
+  .cta{
+    display:inline-block;margin-top:2.2rem;padding:.8rem 2.2rem;
+    border:1px solid var(--silver-dim);color:var(--silver);text-decoration:none;
+    font-family:var(--serif);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase;
+    transition:all .35s;position:relative;
+  }
+  .cta:hover{background:var(--silver);color:var(--bg);box-shadow:0 0 28px rgba(217,221,230,.35)}
+  .scroll-hint{margin-top:3rem;font-size:1.4rem;color:var(--silver-dim);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(7px)}}
+
+  /* headings */
+  .sec-head{text-align:center;margin-bottom:3.2rem}
+  .sec-head .kicker{font-family:var(--serif);font-size:.72rem;letter-spacing:.45em;color:var(--accent);text-transform:uppercase}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,3.6vw,2.3rem);letter-spacing:.1em;margin-top:.5rem}
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1rem;color:var(--silver-dim)}
+  .divider::before,.divider::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--silver-dim))}
+  .divider::after{transform:scaleX(-1)}
+
+  /* about */
+  .about p{max-width:760px;margin:0 auto 1.3rem;text-align:center;font-size:1.12rem}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.6rem}
+  .pillar{border:1px solid var(--line);background:var(--panel);padding:1.5rem 1.3rem;text-align:center;border-radius:4px}
+  .pillar b{display:block;font-family:var(--serif);letter-spacing:.14em;font-weight:500;margin-bottom:.4rem;color:var(--silver-hi)}
+  .pillar span{color:var(--silver-dim);font-size:.98rem}
+
+  /* graus */
+  .graus{display:flex;flex-direction:column;gap:1rem}
+  .grau{
+    border:1px solid var(--line);background:var(--panel);border-radius:4px;
+    overflow:hidden;transition:border-color .3s, box-shadow .3s;
+  }
+  .grau:hover,.grau.open{border-color:rgba(217,221,230,.5);box-shadow:0 0 30px rgba(143,168,216,.12)}
+  .grau button{
+    width:100%;display:flex;align-items:center;gap:1.3rem;text-align:left;
+    background:none;border:none;color:inherit;font:inherit;padding:1.2rem 1.4rem;cursor:pointer;
+  }
+  .num{
+    flex:0 0 54px;height:54px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid var(--silver-dim);
+    font-family:var(--serif);font-size:1.5rem;color:var(--silver-hi);
+    background:radial-gradient(circle,rgba(143,168,216,.18),transparent 70%);
+  }
+  .grau h3{font-family:var(--serif);font-weight:500;letter-spacing:.09em;font-size:1.15rem}
+  .grau .sub{color:var(--silver-dim);font-size:.95rem;font-style:italic}
+  .chev{margin-left:auto;transition:transform .4s;color:var(--silver-dim);font-size:1.1rem}
+  .grau.open .chev{transform:rotate(180deg)}
+  .body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+  .body-in{padding:0 1.6rem 1.6rem calc(1.4rem + 54px + 1.3rem);color:var(--silver);font-size:1.02rem}
+  .body-in p+p{margin-top:.8rem}
+  .tag{display:inline-block;margin:.5rem .4rem 0 0;padding:.12rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--accent);letter-spacing:.08em}
+
+  /* pentagrama interativo */
+  .penta-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .penta-svg{width:100%;max-width:420px;margin:0 auto;display:block}
+  .pt{cursor:pointer}
+  .pt circle{transition:all .3s}
+  .pt text{font-family:var(--serif);font-size:9.5px;letter-spacing:.1em;fill:var(--silver);pointer-events:none}
+  .pt:hover circle,.pt.active circle{r:13;stroke-width:2.4}
+  .info{border:1px solid var(--line);background:var(--panel);padding:1.8rem;border-radius:4px;min-height:240px}
+  .info h3{font-family:var(--serif);font-weight:500;letter-spacing:.12em;font-size:1.4rem;margin-bottom:.2rem}
+  .info .el{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-family:var(--serif)}
+  .info p{margin-top:.9rem;color:var(--silver)}
+  .hint{margin-top:1rem;text-align:center;font-size:.85rem;color:var(--silver-dim);font-style:italic}
+
+  /* kenoma / pleroma */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+  .duo div{padding:1.6rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);text-align:center}
+  .duo h4{font-family:var(--serif);font-weight:500;letter-spacing:.2em;margin-bottom:.4rem}
+  .duo p{color:var(--silver-dim);font-size:.98rem}
+  .duo .k h4{color:var(--earth)} .duo .p h4{color:var(--ether)}
+
+  /* caminho */
+  .path{max-width:760px;margin:0 auto;border-left:1px solid var(--line);padding-left:2rem}
+  .step{position:relative;margin-bottom:2rem}
+  .step::before{content:"";position:absolute;left:-2.55rem;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--silver);box-shadow:0 0 12px var(--silver)}
+  .step h4{font-family:var(--serif);font-weight:500;letter-spacing:.1em}
+  .step p{color:var(--silver-dim)}
+
+  /* grimório */
+  .grimorio{text-align:center}
+  .grim-card{max-width:680px;margin:0 auto;padding:2.8rem 1.8rem;border:1px solid rgba(217,221,230,.4);background:var(--panel);border-radius:4px;position:relative;box-shadow:0 0 40px rgba(143,168,216,.1)}
+  .grim-card::before,.grim-card::after{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none;border-radius:2px}
+  .grim-card svg{width:56px;height:56px;margin-bottom:1rem}
+  .grim-card h3{font-family:var(--serif);font-weight:500;letter-spacing:.14em;font-size:1.5rem;margin-bottom:.6rem}
+  .grim-card p{color:var(--silver-dim);max-width:500px;margin:0 auto}
+  .btn-grim{
+    display:inline-block;margin-top:1.8rem;padding:1rem 2.6rem;
+    background:linear-gradient(135deg,#f4f6fa,#a9b1c4 55%,#e8ebf2);color:#0a0d16;
+    font-family:var(--serif);font-weight:700;letter-spacing:.2em;font-size:.85rem;text-transform:uppercase;text-decoration:none;
+    border-radius:3px;transition:transform .3s, box-shadow .3s;box-shadow:0 0 18px rgba(217,221,230,.25);
+  }
+  .btn-grim:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(217,221,230,.55)}
+  .cta.alt{margin-left:.8rem;border-color:var(--silver);background:rgba(217,221,230,.08)}
+  nav a.nav-btn{border:1px solid var(--silver-dim);padding:.4rem .9rem;border-radius:3px;color:var(--silver)}
+  nav a.nav-btn:hover{background:var(--silver);color:var(--bg)}
+  @media (max-width:820px){.cta.alt{margin:.8rem 0 0}}
+
+  footer{position:relative;z-index:1;text-align:center;padding:4rem 1rem 3rem;border-top:1px solid var(--line);color:var(--silver-dim)}
+  footer svg{width:46px;height:46px;margin-bottom:1rem;opacity:.9}
+  footer .motto{font-family:var(--serif);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+  footer small{display:block;margin-top:.8rem;font-size:.8rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    .burger{display:block}
+    nav{position:absolute;top:100%;left:0;right:0;background:rgba(7,9,15,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .4s}
+    nav.show{max-height:420px}
+    nav ul{flex-direction:column;gap:0;padding:.5rem 0}
+    nav li a{display:block;padding:.9rem 1.6rem}
+    .penta-wrap,.duo{grid-template-columns:1fr}
+    .body-in{padding-left:1.6rem}
+    section{padding:4.5rem 1.1rem}
+    .grau button{gap:.9rem;padding:1rem}
+    .num{flex-basis:44px;height:44px;font-size:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.emblem .star{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<!-- Símbolo reutilizável: pentagrama prateado voltado para cima -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#b9c0d0"/>
+      <stop offset=".6" stop-color="#f1f3f8"/>
+      <stop offset="1" stop-color="#8b94a8"/>
+    </linearGradient>
+    <symbol id="penta" viewBox="0 0 200 200">
+      <circle cx="100" cy="105" r="90" fill="none" stroke="url(#silver)" stroke-width="3"/>
+      <path d="M100 15L152.9 177.8 14.4 77.2H185.6L47.1 177.8Z" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linejoin="miter"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="stars"></canvas>
+
+<header class="nav">
+  <a href="#inicio" class="brand">
+    <svg viewBox="0 0 200 200"><use href="#penta"/></svg>
+    <span>SÃO BARTOLO</span>
+  </a>
+  <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  <nav id="menu">
+    <ul>
+      <li><a href="#ordem">A Ordem</a></li>
+      <li><a href="#graus">Graus</a></li>
+      <li><a href="#pentagrama">Pentagrama</a></li>
+      <li><a href="#caminho">O Caminho</a></li>
+      <li><a class="nav-btn" href="#grimorio">Grimório Base</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="Pentagrama prateado voltado para cima">
+    <g class="ring">
+      <circle cx="100" cy="105" r="94" fill="none" stroke="url(#silver)" stroke-width="1" stroke-dasharray="2 6"/>
+    </g>
+    <circle cx="100" cy="105" r="90" fill="none" stroke="url(#silver)" stroke-width="3"/>
+    <path class="star" d="M100 15L152.9 177.8 14.4 77.2H185.6L47.1 177.8Z" fill="none" stroke="url(#silver)" stroke-width="7" stroke-linejoin="miter"/>
+  </svg>
+  <div class="eyebrow">Ordem de Estudos Históricos, Teológicos e Iniciáticos</div>
+  <h1>Priorado Iniciático<br>de São Bartolo</h1>
+  <p class="lead">Lógica no estudo do oculto. Misticismo e autonomia: o iniciado estuda e pratica seus rituais sozinho.</p>
+  <div>
+    <a class="cta" href="#graus">Conhecer os Graus</a>
+    <a class="cta alt" href="https://docs.google.com/forms/d/e/1FAIpQLSdqt9_ij1IU_GrVOOYXtETg_JsSXIf4rL22yK5WD3zzkUzkgw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Solicitar Grimório Base</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</section>
+
+<!-- ORDEM -->
+<section id="ordem" class="about">
+  <div class="sec-head reveal">
+    <div class="kicker">Sobre</div>
+    <h2>A Ordem</h2>
+    <div class="divider">✦</div>
+  </div>
+  <p class="reveal">O <strong>Priorado Iniciático de São Bartolo</strong> é uma ordem voltada ao estudo histórico, teológico e iniciático do oculto, conduzido com lógica e método.</p>
+  <p class="reveal">Aqui o misticismo não dispensa a razão, e a razão não anula o mistério: o caminho une os dois, sem intermediários.</p>
+  <div class="pillars">
+    <div class="pillar reveal"><b>LÓGICA</b><span>O oculto estudado com método, critério e coerência.</span></div>
+    <div class="pillar reveal"><b>MISTICISMO</b><span>A experiência direta do sagrado em todas as coisas.</span></div>
+    <div class="pillar reveal"><b>AUTONOMIA</b><span>O iniciado estuda e pratica seus rituais sozinho.</span></div>
+  </div>
+</section>
+
+<!-- GRAUS -->
+<section id="graus">
+  <div class="sec-head reveal">
+    <div class="kicker">Estrutura</div>
+    <h2>Os Cinco Fundamentos</h2>
+    <div class="divider">✦</div>
+  </div>
+
+  <div class="graus" id="grauList">
+
+    <article class="grau reveal">
+      <button aria-expanded="false">
+        <span class="num">0</span>
+        <span><h3>Deus(a) Criador(a)</h3><span class="sub">Está em todo lugar e em todas as coisas</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="body"><div class="body-in">
+        <p>O princípio criador é onipresente: encontra-se em todo lugar e em todas as coisas, tanto no que é matéria quanto no que é espírito.</p>
+        <span class="tag">Kenoma · físico</span><span class="tag">Pleroma · espiritual</span>
+        <div class="duo">
+          <div class="k"><h4>KENOMA</h4><p>O plano físico, a matéria, o mundo visível.</p></div>
+          <div class="p"><h4>PLEROMA</h4><p>O plano espiritual, a plenitude, o mundo invisível.</p></div>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="grau reveal">
+      <button aria-expanded="false">
+        <span class="num">1</span>
+        <span><h3>Anjo Guardião</h3><span class="sub">A natureza mais lúcida e elevada do próprio indivíduo</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="body"><div class="body-in">
+        <p>O Anjo Guardião é a natureza mais lúcida, elevada e essencial do próprio indivíduo: a alma divina atemporal, que atravessa as reencarnações.</p>
+        <span class="tag">Reencarnação</span><span class="tag">Alma divina atemporal</span>
+      </div></div>
+    </article>
+
+    <article class="grau reveal">
+      <button aria-expanded="false">
+        <span class="num">2</span>
+        <span><h3>Oração</h3><span class="sub">Evocar o Guardião em nome de Deus(a)</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="body"><div class="body-in">
+        <p>A oração evoca o Anjo Guardião em nome de Deus(a), na língua materna de quem ora. É a magia divina, que pode ser feita em qualquer dia ou horário.</p>
+        <span class="tag">Língua mãe</span><span class="tag">Magia divina</span><span class="tag">Qualquer dia ou horário</span>
+      </div></div>
+    </article>
+
+    <article class="grau reveal">
+      <button aria-expanded="false">
+        <span class="num">3</span>
+        <span><h3>Pentagrama</h3><span class="sub">Água, Terra, Fogo, Ar e Éter</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="body"><div class="body-in">
+        <p>O pentagrama reúne os quatro elementos (Água, Terra, Fogo e Ar) sob o quinto, o Éter: a centelha divina.</p>
+        <span class="tag">Água</span><span class="tag">Terra</span><span class="tag">Fogo</span><span class="tag">Ar</span><span class="tag">Éter · centelha divina</span>
+        <p style="margin-top:1rem"><a href="#pentagrama" style="color:var(--accent)">Explorar o pentagrama interativo →</a></p>
+      </div></div>
+    </article>
+
+    <article class="grau reveal">
+      <button aria-expanded="false">
+        <span class="num">4</span>
+        <span><h3>Operações Alquímicas</h3><span class="sub">Mentalização, materialização e transmutação elemental</span></span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="body"><div class="body-in">
+        <p>Operações em que o iniciado trabalha os elementos em três movimentos: mentalizar, materializar e transmutar. Entre os meios estão as oferendas e os sortilégios.</p>
+        <span class="tag">Mentalização</span><span class="tag">Materialização</span><span class="tag">Transmutação elemental</span><span class="tag">Oferendas</span><span class="tag">Sortilégios</span>
+      </div></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PENTAGRAMA INTERATIVO -->
+<section id="pentagrama">
+  <div class="sec-head reveal">
+    <div class="kicker">Grau 3</div>
+    <h2>O Pentagrama</h2>
+    <div class="divider">✦</div>
+  </div>
+
+  <div class="penta-wrap reveal">
+    <svg class="penta-svg" viewBox="-20 -26 240 245" role="img" aria-label="Pentagrama interativo com os cinco elementos">
+      <circle cx="100" cy="105" r="90" fill="none" stroke="url(#silver)" stroke-width="2.4" opacity=".9"/>
+      <path d="M100 15L152.9 177.8 14.4 77.2H185.6L47.1 177.8Z" fill="rgba(143,168,216,.05)" stroke="url(#silver)" stroke-width="5" stroke-linejoin="miter"/>
+
+      <g class="pt" data-el="eter"><circle cx="100" cy="15" r="10" fill="#0d1220" stroke="#c9b8ff" stroke-width="1.8"/><text x="100" y="-1" text-anchor="middle">ÉTER</text></g>
+      <g class="pt" data-el="agua"><circle cx="185.6" cy="77.2" r="10" fill="#0d1220" stroke="#5d9bd6" stroke-width="1.8"/><text x="185.6" y="63" text-anchor="middle">ÁGUA</text></g>
+      <g class="pt" data-el="fogo"><circle cx="152.9" cy="177.8" r="10" fill="#0d1220" stroke="#d8794f" stroke-width="1.8"/><text x="152.9" y="201" text-anchor="middle">FOGO</text></g>
+      <g class="pt" data-el="terra"><circle cx="47.1" cy="177.8" r="10" fill="#0d1220" stroke="#7fa36b" stroke-width="1.8"/><text x="47.1" y="201" text-anchor="middle">TERRA</text></g>
+      <g class="pt" data-el="ar"><circle cx="14.4" cy="77.2" r="10" fill="#0d1220" stroke="#e3d9a8" stroke-width="1.8"/><text x="14.4" y="63" text-anchor="middle">AR</text></g>
+    </svg>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="el" id="infoEl">Éter</div>
+      <h3 id="infoTitle">A Centelha Divina</h3>
+      <p id="infoText">O quinto elemento, no topo do pentagrama, é a centelha divina: o espírito que governa e une os quatro elementos da matéria.</p>
+    </div>
+  </div>
+  <p class="hint reveal">Toque ou clique em cada ponta da estrela.</p>
+</section>
+
+<!-- CAMINHO -->
+<section id="caminho">
+  <div class="sec-head reveal">
+    <div class="kicker">Prática</div>
+    <h2>O Caminho do Iniciado</h2>
+    <div class="divider">✦</div>
+  </div>
+  <div class="path">
+    <div class="step reveal"><h4>Estudar</h4><p>Pesquisar com lógica a história, a teologia e a tradição iniciática.</p></div>
+    <div class="step reveal"><h4>Orar</h4><p>Evocar o Anjo Guardião em nome de Deus(a), na própria língua.</p></div>
+    <div class="step reveal"><h4>Praticar sozinho</h4><p>Realizar os rituais com autonomia, sem depender de intermediários.</p></div>
+    <div class="step reveal"><h4>Transmutar</h4><p>Mentalizar, materializar e transmutar, com oferendas e sortilégios.</p></div>
+  </div>
+</section>
+
+<!-- GRIMÓRIO BASE -->
+<section id="grimorio" class="grimorio">
+  <div class="sec-head reveal">
+    <div class="kicker">Material de estudo</div>
+    <h2>Grimório Base</h2>
+    <div class="divider">✦</div>
+  </div>
+  <div class="grim-card reveal">
+    <svg viewBox="0 0 200 200"><use href="#penta"/></svg>
+    <h3>Solicite o seu Grimório Base</h3>
+    <p>Preencha o formulário para receber o Grimório Base do Priorado e iniciar seus estudos e práticas com autonomia.</p>
+    <a class="btn-grim" href="https://docs.google.com/forms/d/e/1FAIpQLSdqt9_ij1IU_GrVOOYXtETg_JsSXIf4rL22yK5WD3zzkUzkgw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Solicitar Grimório Base</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg viewBox="0 0 200 200"><use href="#penta"/></svg>
+  <div class="motto">Priorado Iniciático de São Bartolo</div>
+  <small>Estudos históricos, teológicos e iniciáticos · © <span id="ano"></span></small>
+</footer>
+
+<script>
+(function(){
+  /* ano */
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  /* menu mobile */
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('show'); });
+  menu.addEventListener('click', function(e){ if(e.target.tagName==='A') menu.classList.remove('show'); });
+
+  /* acordeão dos graus */
+  document.querySelectorAll('.grau').forEach(function(g){
+    var btn = g.querySelector('button'), body = g.querySelector('.body');
+    btn.addEventListener('click', function(){
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      body.style.maxHeight = open ? body.scrollHeight + 'px' : 0;
+    });
+  });
+  window.addEventListener('resize', function(){
+    document.querySelectorAll('.grau.open .body').forEach(function(b){ b.style.maxHeight = b.scrollHeight + 'px'; });
+  });
+
+  /* revelar ao rolar */
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* pentagrama interativo */
+  var dados = {
+    eter:  {cor:'#c9b8ff', el:'Éter',  t:'A Centelha Divina', p:'O quinto elemento, no topo do pentagrama, é a centelha divina: o espírito que governa e une os quatro elementos da matéria.'},
+    agua:  {cor:'#5d9bd6', el:'Água',  t:'O Elemento Fluido', p:'A Água representa o que flui, adapta-se e purifica. No pentagrama, é um dos quatro elementos da matéria (Kenoma) trabalhados nas operações alquímicas.'},
+    fogo:  {cor:'#d8794f', el:'Fogo',  t:'O Elemento Ardente', p:'O Fogo representa o que transforma, consome e ilumina. É um dos quatro elementos da matéria, sujeito à transmutação elemental.'},
+    terra: {cor:'#7fa36b', el:'Terra', t:'O Elemento Sólido', p:'A Terra representa o que sustenta e dá forma. É o elemento da materialização, onde a intenção mentalizada ganha corpo.'},
+    ar:    {cor:'#e3d9a8', el:'Ar',    t:'O Elemento Sutil', p:'O Ar representa o que circula, comunica e conecta. É o elemento do pensamento e da palavra, como a oração dita na língua mãe.'}
+  };
+  var pts = document.querySelectorAll('.pt');
+  var elT = document.getElementById('infoEl'), tT = document.getElementById('infoTitle'), pT = document.getElementById('infoText'), box = document.getElementById('info');
+  function mostrar(k){
+    var d = dados[k]; if(!d) return;
+    pts.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-el')===k); });
+    elT.textContent = d.el; elT.style.color = d.cor;
+    tT.textContent = d.t; pT.textContent = d.p;
+    box.style.borderColor = d.cor;
+  }
+  pts.forEach(function(p){
+    var k = p.getAttribute('data-el');
+    p.addEventListener('click', function(){ mostrar(k); });
+    p.addEventListener('mouseenter', function(){ mostrar(k); });
+    p.setAttribute('tabindex','0'); p.setAttribute('role','button');
+    p.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); mostrar(k); } });
+  });
+  mostrar('eter');
+
+  /* campo de estrelas */
+  var c = document.getElementById('stars'), ctx = c.getContext('2d'), stars = [], W, H;
+  function init(){
+    W = c.width = window.innerWidth; H = c.height = window.innerHeight;
+    var n = Math.floor(W*H/9000); stars = [];
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,a:Math.random()*Math.PI*2,s:Math.random()*.02+.005});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var s = stars[i]; s.a += s.s;
+      ctx.globalAlpha = .25 + .55*Math.abs(Math.sin(s.a));
+      ctx.fillStyle = '#dfe6f5';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  init(); window.addEventListener('resize', init);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+})();
+</script>
+</body>
+</html>
